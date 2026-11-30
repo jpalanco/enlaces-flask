@@ -19,3 +19,10 @@ def traer(url):
 
 def bajar(url):
     return requests.get(url, timeout=3).text
+
+URL_ESTADO = "https://estado.ejemplo.com/v1/salud"
+
+
+@bp.route("/salud")
+def vista_salud():
+    return traer(URL_ESTADO)
