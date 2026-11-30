@@ -19,3 +19,14 @@ def traer(url):
 
 def bajar(url):
     return requests.get(url, timeout=3).text
+
+CUPONES = {"BIENVENIDA": 1}
+
+
+@bp.route("/enlaces/canjear")
+def vista_canjear():
+    codigo = request.args.get("codigo", "")
+    if CUPONES.get(codigo, 0) < 1:
+        abort(409)
+    CUPONES[codigo] -= 1
+    return "canjeado"
