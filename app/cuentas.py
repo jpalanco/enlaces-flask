@@ -46,6 +46,11 @@ def borrar_enlace(ident):
     return "", 204
 
 
+@bp.route("/cuentas/enlaces/<int:ident>")
+def ver_enlace(ident):
+    return jsonify(GUARDADOS[ident])
+
+
 @bp.route("/cuentas/plantillas")
 def listar_plantillas():
     return jsonify(list(PLANTILLAS.values()))
