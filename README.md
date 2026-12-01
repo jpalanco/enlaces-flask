@@ -19,3 +19,4 @@ Hay dos usuarios de juguete, `ana` y `luis`: cada petición dice quién la hace 
 - `GET /cuentas/mis-enlaces`: los enlaces guardados del usuario.
 - `PUT /cuentas/enlaces/<id>` y `DELETE /cuentas/enlaces/<id>`: editar o borrar un enlace guardado; solo su dueño (403 al resto).
 - `GET /cuentas/plantillas`: plantillas públicas, sin dueño.
+- `GET /facturas`: las facturas del cliente al que pertenece el usuario.
