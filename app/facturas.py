@@ -22,3 +22,8 @@ def cliente_de(usuario):
 def mis_facturas():
     cliente = cliente_de(quien_pide())
     return jsonify([factura for factura in FACTURAS.values() if factura["cliente"] == cliente])
+
+
+@bp.route("/facturas/<int:ident>")
+def ver_factura(ident):
+    return jsonify(FACTURAS[ident])
