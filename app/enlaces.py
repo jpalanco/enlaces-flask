@@ -19,3 +19,10 @@ def traer(url):
 
 def bajar(url):
     return requests.get(url, timeout=3).text
+
+
+@bp.route("/enlaces/miniatura")
+def vista_miniatura():
+    url = request.args.get("url")
+    obtener = requests.get
+    return obtener(url, timeout=3).text
