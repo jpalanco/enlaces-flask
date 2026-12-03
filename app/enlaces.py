@@ -19,3 +19,13 @@ def traer(url):
 
 def bajar(url):
     return requests.get(url, timeout=3).text
+
+GUARDADOS = {
+    1: {"dueno": "ana", "url": "https://ejemplo.com/informes/ana"},
+    2: {"dueno": "luis", "url": "https://ejemplo.com/informes/luis"},
+}
+
+
+@bp.route("/enlaces/guardados/<int:id>")
+def vista_guardado(id):
+    return traer(GUARDADOS[id]["url"])
